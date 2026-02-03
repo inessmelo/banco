@@ -1,4 +1,4 @@
-describe('template spec', () => {
+describe('login', () => {
 
   beforeEach( () => {
     cy.visit('http://localhost:4000/')
