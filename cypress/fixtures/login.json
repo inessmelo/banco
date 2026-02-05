@@ -3,7 +3,7 @@
         "user": "ines.melo",
         "pass": "123456"
     },
-    "invalida": {
+    "invalido": {
         "user": "inesmelo",
         "pass": "abc123"
     }
