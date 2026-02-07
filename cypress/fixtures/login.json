@@ -1,0 +1,10 @@
+{
+    "valido": {
+        "user": "ines.melo",
+        "pass": "123456"
+    },
+    "invalido": {
+        "user": "inesmelo",
+        "pass": "abc123"
+    }
+}

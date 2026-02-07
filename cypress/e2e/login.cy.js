@@ -1,8 +1,12 @@
 describe('login', () => {
 
   beforeEach( () => {
-    cy.visit('http://localhost:4000/')
+    cy.visit(Cypress.env('URL'))
     cy.title('Banco')
+  })
+
+  afterEach( () => {
+    cy.screenshot()
   })
 
   it('Validar o layout da tela de Login', () => {
@@ -56,5 +60,6 @@ describe('login', () => {
     cy.preencherDados('#senha', '123456', '123456')
     cy.clicarBotao('button[onclick="login()"]')
     cy.verificaTexto('h4', 'Realizar Transferência')
+    
   })
 })
