@@ -13,10 +13,7 @@ jobs:
     steps:
       # Baixa os testes
       - name: Checkout WEB
-        uses: actions/checkout@v4
-      
-      - name: Clone API repository
-        run: git clone https://github.com/juliodelimas/banco-api.git api
+        uses: actions/checkout@v4  
 
       # ---------------- API ----------------
       - name: Clone API
