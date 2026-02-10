@@ -24,10 +24,16 @@ jobs:
           cd api
           npm install
 
-      - name: Start API
+      - name: Prepare database
         run: |
           cd api
-          npm run rest-api &
+          mkdir database
+
+      - name: Start API
+        run: |
+          npm run rest-api > api.log 2>&1 &
+          sleep 5
+          cat api.log
 
       - name: Show API logs
         run: sleep 5
