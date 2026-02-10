@@ -12,14 +12,17 @@ jobs:
 
     steps:
       # Baixa os testes
-      - name: Checkout tests
+      - name: Checkout WEB
         uses: actions/checkout@v4
+      
+      - name: Clone API repository
+        run: git clone https://github.com/juliodelimas/banco-api.git api
 
       # ---------------- API ----------------
       - name: Clone API
         run: git clone https://github.com/juliodelimas/banco-api.git api
-
-      - name: Install API
+        
+      - name: Install API dependencies
         run: |
           cd api
           npm install
