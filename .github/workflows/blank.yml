@@ -32,7 +32,8 @@ jobs:
       - name: Start API
         run: |
           npm run rest-api > api.log 2>&1 &
-          sleep 5
+          sleep 8
+          echo "========== API LOG =========="
           cat api.log
 
       - name: Show API logs
