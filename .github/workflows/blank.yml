@@ -19,3 +19,5 @@ jobs:
 
       - name: Run Cypress
         run: npx cypress run
+         env: 
+          CYPRESS_BASE_URL: http://localhost:3000
