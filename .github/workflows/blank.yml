@@ -24,10 +24,12 @@ jobs:
           cd api
           npm install
 
-      - name: Prepare database
+      - name: Create database
         run: |
           cd api
-          mkdir database
+          mkdir -p database
+          node database/create-table.js
+          node database/seed.js
 
       - name: Start API
         run: |
