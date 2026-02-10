@@ -11,13 +11,50 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout
+      # Baixa os testes
+      - name: Checkout tests
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      # ---------------- API ----------------
+      - name: Clone API
+        run: git clone https://github.com/juliodelimas/banco-api.git api
+
+      - name: Install API
+        run: |
+          cd api
+          npm ci
+
+      - name: Start API
+        run: |
+          cd api
+          npm run rest-api &
+      
+      # ---------------- WEB ----------------
+      - name: Clone WEB
+        run: git clone https://github.com/juliodelimas/banco-web.git web
+
+      - name: Install WEB
+        run: |
+          cd web
+          npm ci
+
+      - name: Start WEB
+        run: |
+          cd web
+          npm run server &
+
+      # Aguarda serviços subirem
+      - name: Wait for API
+        run: npx wait-on http://localhost:3000
+
+      - name: Wait for WEB
+        run: npx wait-on http://localhost:8080
+
+      # ---------------- TESTES ----------------
+      - name: Install test dependencies
         run: npm ci
 
       - name: Run Cypress
         run: npx cypress run
-         env: 
-          CYPRESS_BASE_URL: http://localhost:3000
+        env:
+          CYPRESS_BASE_URL: http://localhost:8080
