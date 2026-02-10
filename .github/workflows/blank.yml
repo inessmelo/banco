@@ -32,7 +32,7 @@ jobs:
       - name: Start API
         run: |
           cd api
-          node rest/app.js > api.log 2>&1 &
+          PORT=3000 node rest/app.js > api.log 2>&1 &
           sleep 8
           echo "========== API LOG =========="
           cat api.log
