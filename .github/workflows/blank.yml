@@ -28,6 +28,9 @@ jobs:
         run: |
           cd api
           npm run rest-api &
+
+      - name: Show API logs
+        run: sleep 5
       
       # ---------------- WEB ----------------
       - name: Clone WEB
@@ -45,10 +48,10 @@ jobs:
 
       # Aguarda serviços subirem
       - name: Wait for API
-        run: npx wait-on http://localhost:3000
+        run: npx wait-on http://localhost:3001 --timeout 60000
 
       - name: Wait for WEB
-        run: npx wait-on http://localhost:8080
+        run: npx wait-on http://localhost:8080 --timeout 60000
 
       # ---------------- TESTES ----------------
       - name: Install test dependencies
