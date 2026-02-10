@@ -32,7 +32,7 @@ jobs:
       - name: Start API
         run: |
           cd api
-          npm start > api.log 2>&1 &
+          node rest/app.js > api.log 2>&1 &
           sleep 8
           echo "========== API LOG =========="
           cat api.log
@@ -56,10 +56,10 @@ jobs:
 
       # Aguarda serviços subirem
       - name: Wait for API
-        run: npx wait-on http://localhost:3000 --timeout 60000
+        run: npx wait-on http://localhost:3000 --timeout 120000
 
       - name: Wait for WEB
-        run: npx wait-on http://localhost:8080 --timeout 60000
+        run: npx wait-on http://localhost:8080 --timeout 120000
 
       # ---------------- TESTES ----------------
       - name: Install test dependencies
