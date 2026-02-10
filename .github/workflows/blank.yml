@@ -22,7 +22,7 @@ jobs:
       - name: Install API
         run: |
           cd api
-          npm ci
+          npm install
 
       - name: Start API
         run: |
@@ -36,7 +36,7 @@ jobs:
       - name: Install WEB
         run: |
           cd web
-          npm ci
+          npm install
 
       - name: Start WEB
         run: |
