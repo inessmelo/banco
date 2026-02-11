@@ -39,6 +39,12 @@ jobs:
           echo "========== API LOG =========="
           cat api.log
 
+      # 🔥 Inicializa banco (primeira chamada cria sqlite)
+      - name: Warmup API (create database)
+        run: |
+          curl http://localhost:3000/contas || true
+          sleep 3
+
       - name: Show API logs
         run: sleep 5
       
